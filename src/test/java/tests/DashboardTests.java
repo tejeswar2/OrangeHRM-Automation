@@ -24,6 +24,7 @@ public class DashboardTests extends LaunchBase{
 		
 		DashboardPage dp = new DashboardPage(d);
 		dp.InfoDetails();
+		System.out.println(d.getTitle());
 		
 		String name = dp.empName();
 		System.out.println("Emp first name: "+ name);
