@@ -9,7 +9,7 @@ import base.LaunchBase;
 import pages.LoginPage;
 
 public class LoginTests extends LaunchBase  {
-	//testing the jenkins pipelineee
+
 	@Test
 	public void testLogin() {
 		LoginPage lp = new LoginPage(d);
@@ -17,7 +17,9 @@ public class LoginTests extends LaunchBase  {
 		lp.enterPass("admin123");
 		lp.LoginB();
 		
+		System.out.println(d.getTitle());
 		Assert.assertEquals(d.getCurrentUrl(), "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index");
+		
     		
 	}
 

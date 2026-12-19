@@ -1,6 +1,10 @@
 package pages;
 
 import org.openqa.selenium.By;
+import java.time.Duration;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import org.openqa.selenium.WebDriver;
 
 public class LoginPage {
@@ -20,21 +24,28 @@ public class LoginPage {
     	
     	
     	public void enterUsername(String uname) {
-    		d.findElement(usernameBox).sendKeys(uname);
+    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+    	    wait.until(ExpectedConditions.visibilityOfElementLocated(usernameBox))
+    	        .sendKeys(uname);
     	}
-       
+
     	public void enterPass(String pass) {
-    		d.findElement(passBox).sendKeys(pass);
+    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+    	    wait.until(ExpectedConditions.visibilityOfElementLocated(passBox))
+    	        .sendKeys(pass);
     	}
-    	
+
     	public void LoginB() {
-    		d.findElement(LoginBtn).click();
+    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+    	    wait.until(ExpectedConditions.elementToBeClickable(LoginBtn))
+    	        .click();
     	}
-    	
-    	
-    public String getErrMsg() {
-    	return d.findElement(erroMsg).getText();
-    }
+
+    	public String getErrMsg() {
+    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+    	    return wait.until(ExpectedConditions.visibilityOfElementLocated(erroMsg))
+    	               .getText();
+    	}
     
 	
 }
