@@ -18,7 +18,7 @@ public class LaunchBase {
 
 	public WebDriver d;
 	
-	@BeforeMethod
+	@BeforeClass
 	public void launch() {
 		d = new ChromeDriver();
 		   d.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
@@ -26,7 +26,7 @@ public class LaunchBase {
 		d.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
 	}
 	
-	@AfterMethod
+	@AfterClass
 	public void tearDown() {
 		if(d != null) {
 			d.quit();
