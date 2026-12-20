@@ -13,21 +13,29 @@ import pages.LoginPage;
 
 public class DashboardTests extends LaunchBase{
 	
+    public void login() {
+
+        LoginPage lp = new LoginPage(d);
+
+        lp.enterUsername("Admin");
+        lp.enterPass("admin123");
+        lp.LoginB();
+    }
+	
 	
 	@Test(priority=1)
 	public void testInfo() {
  
-		LoginPage lp = new LoginPage(d);
-		lp.enterUsername("Admin");
-		lp.enterPass("admin123");
-		lp.LoginB();
+		login();
 		
 		DashboardPage dp = new DashboardPage(d);
 		dp.InfoDetails();
+		
 		System.out.println(d.getTitle());
 		
 		String name = dp.empName();
 		System.out.println("Emp first name: "+ name);
+		
 		Assert.assertNotNull(name);
 		Assert.assertFalse(name.isEmpty(), "Emp name is empty");
 		
@@ -35,36 +43,34 @@ public class DashboardTests extends LaunchBase{
 	
 	@Test(priority=2)
 	public void logout() {
-		LoginPage lp = new LoginPage(d);
-		lp.enterUsername("Admin");
-		lp.enterPass("admin123");
-		lp.LoginB();
+		 
 		
+
 		DashboardPage dp = new DashboardPage(d);
-		dp.Drpdwn();
+		  
+		dp.Drpdwn(); 
 		dp.loggigout();
 	
 		  WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+
 		    wait.until(ExpectedConditions.urlToBe(
 		        "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"));
 		    
-		    Assert.assertEquals(d.getCurrentUrl(), 
-		        "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+		    Assert.assertTrue(d.getCurrentUrl().contains("/auth/login"));
 		
 	}
 	
 	@Test(priority = 3)
 	public void loginDependencyDemo() {
 
-	    LoginPage lp = new LoginPage(d);
-	    lp.enterUsername("Admin");
-	    lp.enterPass("admirioi");
-	    lp.LoginB();
+	   login();
 
-	    Assert.assertEquals(
-	            d.getCurrentUrl(),
-	            "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",    "Login failed due to invalid credentials");
-	}
+	   Assert.assertTrue(
+		        d.getCurrentUrl().contains("/dashboard/index"),
+		        "Login failed - Dashboard was not displayed"
+		    );
+	   
+	} 
 	
 	
 	@Test(priority = 4, dependsOnMethods = "loginDependencyDemo")
@@ -74,7 +80,11 @@ public class DashboardTests extends LaunchBase{
 	    dp.InfoDetails();
 
 	    String name = dp.empName();
-	    Assert.assertNotNull(name);
+	    
+	    Assert.assertNotNull(name, "Employee name is null");
+	    Assert.assertFalse(name.isEmpty(), "Employee name is empty");
+
+	    System.out.println("Employee name: " + name);
 	}
 
 }

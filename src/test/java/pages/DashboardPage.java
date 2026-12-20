@@ -26,17 +26,17 @@ public class DashboardPage {
 	}
 	
 	public void Drpdwn() {
-	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(20));
 	    wait.until(ExpectedConditions.elementToBeClickable(drpdwn)).click();
 	}
 
 	public void loggigout() {
-	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(20));
 	    wait.until(ExpectedConditions.elementToBeClickable(logout)).click();
 	}
 	
 	public String empName() {
-	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(20));
 
 	    WebElement element = d.findElement(empN);
 

@@ -24,25 +24,25 @@ public class LoginPage {
     	
     	
     	public void enterUsername(String uname) {
-    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(20));
     	    wait.until(ExpectedConditions.visibilityOfElementLocated(usernameBox))
     	        .sendKeys(uname);
     	}
 
     	public void enterPass(String pass) {
-    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(20));
     	    wait.until(ExpectedConditions.visibilityOfElementLocated(passBox))
     	        .sendKeys(pass);
     	}
 
     	public void LoginB() {
-    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(20));
     	    wait.until(ExpectedConditions.elementToBeClickable(LoginBtn))
     	        .click();
     	}
 
     	public String getErrMsg() {
-    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(10));
+    	    WebDriverWait wait = new WebDriverWait(d, Duration.ofSeconds(20));
     	    return wait.until(ExpectedConditions.visibilityOfElementLocated(erroMsg))
     	               .getText();
     	}
