@@ -29,7 +29,7 @@ public class LoginTests extends LaunchBase  {
 	public Object[][] inavlidLogin(){
 		Object[][] data = {
 				{"admam", "admin124"},
-				{"Admin", "admin694"},
+				{"Admin", "admin994"},
 				{"Adman", "admin123"},
 				
 		};		
