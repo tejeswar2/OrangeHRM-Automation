@@ -81,7 +81,7 @@ public class DashboardTests extends LaunchBase{
 
 	    String name = dp.empName();
 	    
-	    Assert.assertNotNull(name, "Employee name iss null");
+	    Assert.assertNotNull(name, "Employee name is null");
 	    Assert.assertFalse(name.isEmpty(), "Employee name is empty");
 
 	    System.out.println("Employee name: " + name);
